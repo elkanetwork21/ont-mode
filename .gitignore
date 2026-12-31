@@ -1,0 +1,9 @@
+/data/*.sqlite
+/data/*.sqlite-*
+/config.local.php
+
+# Desktop (Electron)
+/node_modules/
+/desktop/dist/
+/desktop/php-runtime/
+*.log

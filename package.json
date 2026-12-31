@@ -1,0 +1,78 @@
+{
+  "name": "ont-mode",
+  "productName": "ONT Mode Changer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ubah mode PON ONT/router ZTE, Huawei, FiberHome (GPON ke EPON/XPON) lewat Telnet. Aplikasi web + desktop.",
+  "author": "elkanetwork21",
+  "author": "elkanetwork21",
+  "license": "MIT",
+  "homepage": "https://github.com/elkanetwork21/ont-mode",
+  "main": "desktop/main.js",
+  "scripts": {
+    "web": "php -S 0.0.0.0:8100 -t public",
+    "fetch-php": "node desktop/scripts/fetch-php.mjs",
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.5.16",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "id.elkanetwork.ontmode",
+    "productName": "ONT Mode Changer",
+    "asar": false,
+    "directories": {
+      "output": "desktop/dist"
+    },
+    "files": [
+      "package.json",
+      "desktop/main.js",
+      "config.php",
+      "includes/**/*",
+      "public/**/*",
+      "tools/**/*",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "desktop/php-runtime",
+        "to": "php",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "ONT-Mode-Changer-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "ONT Mode Changer"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "maintainer": "elkanetwork21",
+      "artifactName": "ONT-Mode-Changer-${version}-${arch}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities",
+      "artifactName": "ONT-Mode-Changer-${version}-${arch}.${ext}"
+    }
+  }
+}
